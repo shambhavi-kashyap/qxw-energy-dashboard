@@ -1,32 +1,63 @@
 # UK Wind Generation Forecast Dashboard
 
-## Overview
-This application provides a dashboard for day-ahead market traders to evaluate the accuracy of UK wind generation forecasts (January 2026) using data from the Elexon API.
+Full-stack analytics dashboard for evaluating the accuracy of UK day-ahead wind generation forecasts (January 2026) using real-world data from the Elexon API.
 
-## File & Directory Structure
-- `/backend`: Contains the FastAPI Python application.
-  - `fetch_data.py`: Script to extract, clean, and merge Elexon API data into a CSV.
-  - `main.py`: FastAPI server serving the time-series data and calculated error metrics (MAE, RMSE, MAPE).
-  - `Dockerfile`: Container configuration for the Python environment.
-- `/frontend`: Contains the React/Vite dashboard application.
-  - `src/App.tsx`: Main React component containing the Recharts graph and UI logic.
-  - `Dockerfile`: Multi-stage build using Nginx to serve the React application.
-- `docker-compose.yml`: Orchestrates both frontend and backend services.
+## Live Demo
+
+* **Frontend (Vercel):** [qxw-energy-dashboard.vercel.app](https://qxw-energy-dashboard.vercel.app)
+* **Backend API (Northflank):** [p01--energy-dashboard-backend--l4hj4k4pylnz.code.run](https://p01--energy-dashboard-backend--l4hj4k4pylnz.code.run)
+
+## Key Features
+
+* **Forecast vs. Actuals Visualization:** Interactive time-series line charts built with Recharts comparing actual and forecasted UK wind generation (MW).
+* **Accuracy Metrics:** Server-side calculation of **MAE**, **RMSE**, and **MAPE** to quantify forecast error for day-ahead analysis.
+* **Automated Data Pipeline:** Python ingestion script (`fetch_data.py`) that extracts, cleans, and merges Elexon API data into a CSV dataset.
+* **Containerized Full-Stack Setup:** Multi-stage Docker build (Nginx serving React/Vite) orchestrated alongside FastAPI via Docker Compose.
+
+## Tech Stack
+
+* **Backend:** Python, FastAPI, Pandas
+* **Frontend:** React, TypeScript, Vite, Recharts, Axios
+* **Infrastructure:** Docker, Docker Compose, Nginx, Vercel, Northflank
+
+## Project Structure
+
+```text
+├── backend/
+│   ├── fetch_data.py     # Extracts, cleans & merges Elexon API data into CSV
+│   ├── main.py           # FastAPI server exposing time-series data & error metrics (MAE, RMSE, MAPE)
+│   ├── jan_2026_wind_data.csv
+│   ├── requirements.txt
+│   └── Dockerfile        # Python container configuration
+├── frontend/
+│   ├── src/
+│   │   ├── App.tsx       # React dashboard with Recharts visualizations & KPI cards
+│   │   └── App.css       # Dashboard styling
+│   └── Dockerfile        # Multi-stage build using Nginx
+└── docker-compose.yml    # Orchestrates frontend & backend services
+```
 
 ## How to Start Locally
-Make sure you have Docker Desktop installed and running.
-1. Clone this repository.
-2. Open a terminal in the root directory.
-3. Run the following command:
-   ```bash
-   docker-compose up --build
-Access the frontend dashboard at http://localhost:3000.
 
-Access the backend API at http://localhost:8000.
+### Prerequisites
 
-## Live Deployment Links
-- **Frontend (Vercel)**: https://qxw-energy-dashboard.vercel.app
-- **Backend (Northflank)**: https://p01--energy-dashboard-backend--l4hj4k4pylnz.code.run
+* [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running
 
-AI Tools Used
-AI tools (ChatGPT/Gemini) were used to assist in generating boilerplate Pandas logic for data merging, configuring the Dockerfiles, and scaffolding the React components.
+### Run the Application
+
+1. Clone this repository:
+
+```bash
+git clone https://github.com/shambhavi-kashyap/qxw-energy-dashboard.git
+cd qxw-energy-dashboard
+```
+
+2. Build and start both services:
+
+```bash
+docker-compose up --build
+```
+
+3. Open the app in your browser:
+   * **Frontend Dashboard:** `http://localhost:3000`
+   * **Backend API:** `http://localhost:8000`
